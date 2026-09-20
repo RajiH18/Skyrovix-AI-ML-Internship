@@ -1,0 +1,313 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Hii",
+        "Hiii",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Hello chatbot",
+        "Hi chatbot",
+        "Hey there"
+      ],
+      "responses": [
+        "Hello! 👋 How can I help you?",
+        "Hi! 😊 What can I do for you?",
+        "Hey! How can I assist you today?"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Talk to you later",
+        "See you",
+        "I have to go",
+        "Bye chatbot"
+      ],
+      "responses": [
+        "Goodbye! 👋 Have a great day!",
+        "See you later! 😊",
+        "Take care! Come back anytime."
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "Thank you so much",
+        "That's helpful",
+        "Thanks for helping",
+        "I appreciate it",
+        "Thank you chatbot"
+      ],
+      "responses": [
+        "You're welcome! 😊",
+        "Happy to help!",
+        "Glad I could help! 👍"
+      ]
+    },
+
+    {
+      "tag": "help",
+      "patterns": [
+        "Can you help me?",
+        "I need help",
+        "Help me",
+        "What can you do?",
+        "How can you help me?",
+        "What questions can I ask?",
+        "What can I ask you?"
+      ],
+      "responses": [
+        "Sure! 😊 I can help with courses, Python, Java, SQL, AI/ML, programming and basic technical questions.",
+        "I'm here to help! You can ask me about programming, courses, AI/ML and other technical topics."
+      ]
+    },
+
+    {
+      "tag": "course_information",
+      "patterns": [
+        "What courses do you offer?",
+        "Tell me about your courses",
+        "Which courses are available?",
+        "What courses are available?",
+        "I want to know about the courses",
+        "What can I learn here?",
+        "Which courses can I take?",
+        "Tell me about available courses"
+      ],
+      "responses": [
+        "We offer Python, Machine Learning, and Artificial Intelligence courses."
+      ]
+    },
+
+    {
+      "tag": "course_duration",
+      "patterns": [
+        "How long is the course?",
+        "What is the course duration?",
+        "How many months is the course?",
+        "How long does the course take?",
+        "How much time does the course take?",
+        "How long will I need to study?"
+      ],
+      "responses": [
+        "The course duration depends on the selected course."
+      ]
+    },
+
+    {
+      "tag": "price_information",
+      "patterns": [
+        "How much does the course cost?",
+        "What is the course fee?",
+        "Tell me the price",
+        "How much is the course?",
+        "What is the course price?",
+        "How much do courses cost?",
+        "Tell me about the fees"
+      ],
+      "responses": [
+        "Please check the course details for the latest pricing information."
+      ]
+    },
+
+    {
+      "tag": "python",
+      "patterns": [
+        "What is Python?",
+        "Tell me about Python",
+        "What is Python programming?",
+        "Explain Python",
+        "Why should I learn Python?",
+        "What is Python used for?",
+        "Python programming language"
+      ],
+      "responses": [
+        "Python is a high-level programming language known for its simple syntax. It is widely used in web development, automation, data science, artificial intelligence and machine learning."
+      ]
+    },
+
+    {
+      "tag": "java",
+      "patterns": [
+        "What is Java?",
+        "Tell me about Java",
+        "What is Java programming?",
+        "Explain Java",
+        "Why should I learn Java?",
+        "What is Java used for?",
+        "Java programming language"
+      ],
+      "responses": [
+        "Java is a popular object-oriented programming language used for web applications, enterprise software, Android development and many other applications."
+      ]
+    },
+
+    {
+      "tag": "sql",
+      "patterns": [
+        "What is SQL?",
+        "Tell me about SQL",
+        "What is SQL used for?",
+        "Explain SQL",
+        "What is a database query?",
+        "Why should I learn SQL?",
+        "SQL programming"
+      ],
+      "responses": [
+        "SQL stands for Structured Query Language. It is used to create, read, update and manage data stored in relational databases."
+      ]
+    },
+
+    {
+      "tag": "dbms",
+      "patterns": [
+        "What is DBMS?",
+        "Explain DBMS",
+        "What is a database management system?",
+        "Tell me about DBMS",
+        "Why is DBMS used?",
+        "What are databases?"
+      ],
+      "responses": [
+        "DBMS stands for Database Management System. It is software used to store, organize, manage and retrieve data from databases."
+      ]
+    },
+
+    {
+      "tag": "machine_learning",
+      "patterns": [
+        "What is machine learning?",
+        "Explain machine learning",
+        "Tell me about machine learning",
+        "What is ML?",
+        "How does machine learning work?",
+        "Why is machine learning used?",
+        "What can machine learning do?"
+      ],
+      "responses": [
+        "Machine Learning is a branch of Artificial Intelligence that allows computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every situation."
+      ]
+    },
+
+    {
+      "tag": "artificial_intelligence",
+      "patterns": [
+        "What is artificial intelligence?",
+        "What is AI?",
+        "Explain AI",
+        "Tell me about artificial intelligence",
+        "How does AI work?",
+        "What is AI used for?",
+        "Why is artificial intelligence important?"
+      ],
+      "responses": [
+        "Artificial Intelligence is a field of computer science that focuses on creating systems that can perform tasks that normally require human intelligence, such as understanding language, recognizing patterns and making decisions."
+      ]
+    },
+
+    {
+      "tag": "html",
+      "patterns": [
+        "What is HTML?",
+        "Explain HTML",
+        "What is HTML used for?",
+        "Tell me about HTML",
+        "Why is HTML used?",
+        "What does HTML stand for?"
+      ],
+      "responses": [
+        "HTML stands for HyperText Markup Language. It is used to create the structure and content of web pages."
+      ]
+    },
+
+    {
+      "tag": "css",
+      "patterns": [
+        "What is CSS?",
+        "Explain CSS",
+        "What is CSS used for?",
+        "Tell me about CSS",
+        "Why is CSS used?",
+        "What does CSS stand for?"
+      ],
+      "responses": [
+        "CSS stands for Cascading Style Sheets. It is used to control the appearance, layout, colors, fonts and overall design of web pages."
+      ]
+    },
+
+    {
+      "tag": "javascript",
+      "patterns": [
+        "What is JavaScript?",
+        "Explain JavaScript",
+        "What is JavaScript used for?",
+        "Tell me about JavaScript",
+        "Why is JavaScript used?",
+        "What can JavaScript do?"
+      ],
+      "responses": [
+        "JavaScript is a programming language commonly used to make web pages interactive and dynamic. It can also be used for server-side development."
+      ]
+    },
+
+    {
+      "tag": "operating_system",
+      "patterns": [
+        "What is an operating system?",
+        "What is OS?",
+        "Explain operating system",
+        "Tell me about operating systems",
+        "What does an operating system do?",
+        "Why is an operating system needed?"
+      ],
+      "responses": [
+        "An operating system is system software that manages computer hardware and software resources and provides services for applications. Examples include Windows, Linux and Android."
+      ]
+    },
+
+    {
+      "tag": "computer_networks",
+      "patterns": [
+        "What is computer networking?",
+        "What is a computer network?",
+        "Explain computer networks",
+        "What is TCP?",
+        "What is HTTP?",
+        "What is HTTPS?",
+        "Tell me about networking"
+      ],
+      "responses": [
+        "Computer networking is the process of connecting computers and devices so they can communicate and share data and resources."
+      ]
+    },
+
+    {
+      "tag": "aptitude",
+      "patterns": [
+        "What is aptitude?",
+        "Help me with aptitude",
+        "I have an aptitude question",
+        "Can you solve aptitude questions?",
+        "Help with maths",
+        "Solve this maths question",
+        "I have a maths problem"
+      ],
+      "responses": [
+        "Sure! 😊 Send me the aptitude or mathematics question and I'll try to solve it step by step."
+      ]
+    }
+  ]
+}

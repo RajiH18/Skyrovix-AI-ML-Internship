@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if current_chat %}
+            {{ current_chat.title }} - AI Chatbot
+        {% else %}
+            AI Chatbot
+        {% endif %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app">
+
+
+        <!-- ================================================= -->
+        <!-- SIDEBAR -->
+        <!-- ================================================= -->
+
+        <aside class="sidebar">
+
+
+            <!-- SIDEBAR HEADER -->
+
+            <div class="sidebar-header">
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        🤖
+                    </div>
+
+                    <div class="brand-name">
+                        AI Chatbot
+                    </div>
+
+                </div>
+
+
+                <!-- NEW CHAT -->
+
+                <a
+                    href="{{ url_for('new_chat') }}"
+                    class="new-chat-btn"
+                >
+
+                    <span class="new-chat-icon">
+                        ＋
+                    </span>
+
+                    <span>
+                        New Chat
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- RECENT CHATS -->
+            <!-- ================================================= -->
+
+            <div class="chat-history-section">
+
+
+                <div class="section-title">
+                    Recent Chats
+                </div>
+
+
+                <div class="recent-chats">
+
+
+                    {% if conversations|length == 0 %}
+
+                        <div class="empty-history">
+
+                            <div class="empty-history-icon">
+                                💬
+                            </div>
+
+                            <p>
+                                No conversations yet
+                            </p>
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        {% for conversation in conversations|reverse %}
+
+
+                            {% if conversation.messages|length > 0 %}
+
+                                <div
+                                    class="chat-history-item
+                                    {% if current_chat and conversation.id == current_chat.id %}
+                                        active-chat
+                                    {% endif %}"
+                                >
+
+                                    <!-- OPEN CHAT -->
+
+                                    <a
+                                        href="{{ url_for('open_chat', chat_id=conversation.id) }}"
+                                        class="chat-history-link"
+                                    >
+
+                                        <div class="history-icon">
+                                            💬
+                                        </div>
+
+
+                                        <div class="history-details">
+
+                                            <div class="history-title">
+
+                                                {% if conversation.title %}
+                                                    {{ conversation.title }}
+                                                {% else %}
+                                                    New Chat
+                                                {% endif %}
+
+                                            </div>
+
+
+                                            <div class="history-time">
+
+                                                {% if conversation.created_at %}
+                                                    {{ conversation.created_at }}
+                                                {% endif %}
+
+                                            </div>
+
+                                        </div>
+
+                                    </a>
+
+
+                                    <!-- DELETE CHAT -->
+
+                                    <a
+                                        href="{{ url_for('delete_chat', chat_id=conversation.id) }}"
+                                        class="delete-chat-btn"
+                                        title="Delete chat"
+                                        onclick="return confirm('Are you sure you want to delete this chat?');"
+                                    >
+                                        🗑️
+                                    </a>
+
+
+                                </div>
+
+                            {% endif %}
+
+
+                        {% endfor %}
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- SIDEBAR FOOTER -->
+            <!-- ================================================= -->
+
+            <div class="sidebar-footer">
+
+
+                <!-- USER PROFILE -->
+
+                <div class="user-profile">
+
+
+                    <div class="user-avatar">
+                        👤
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <div class="user-name">
+                            {{ username }}
+                        </div>
+
+                        <div class="user-status">
+                            Online
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- LOGOUT -->
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="logout-btn"
+                >
+
+                    <span>
+                        🚪
+                    </span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- ================================================= -->
+        <!-- MAIN CHAT -->
+        <!-- ================================================= -->
+
+        <main class="main-chat">
+
+
+            <!-- ================================================= -->
+            <!-- TOP BAR -->
+            <!-- ================================================= -->
+
+            <header class="top-bar">
+
+
+                <div class="chat-title-area">
+
+
+                    <div class="mobile-chat-icon">
+                        🤖
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+
+                            {% if current_chat %}
+
+                                {{ current_chat.title }}
+
+                            {% else %}
+
+                                AI Chatbot
+
+                            {% endif %}
+
+                        </h2>
+
+
+                        <span class="chat-status">
+
+                            <span class="status-dot"></span>
+
+                            AI Assistant
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="top-user">
+
+                    <span class="top-user-avatar">
+                        👤
+                    </span>
+
+                    <span>
+                        {{ username }}
+                    </span>
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- ================================================= -->
+            <!-- CHAT AREA -->
+            <!-- ================================================= -->
+
+            <section
+                class="chat-area"
+                id="chat-box"
+            >
+
+
+                {% if current_chat and current_chat.messages|length > 0 %}
+
+
+                    <!-- ================================================= -->
+                    <!-- EXISTING CONVERSATION -->
+                    <!-- ================================================= -->
+
+
+                    <div class="conversation-container">
+
+
+                        {% for message in current_chat.messages %}
+
+
+                            {% if message.role == "user" %}
+
+
+                                <!-- ============================== -->
+                                <!-- USER MESSAGE -->
+                                <!-- ============================== -->
+
+                                <div class="message-row user-row">
+
+
+                                    <div class="message user-message">
+
+
+                                        <div class="message-header">
+
+                                            <span class="message-name">
+                                                You
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="message-text">
+                                            {{ message.content|trim }}
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <div class="message-avatar user-avatar-small">
+                                        👤
+                                    </div>
+
+
+                                </div>
+
+
+                            {% else %}
+
+
+                                <!-- ============================== -->
+                                <!-- BOT MESSAGE -->
+                                <!-- ============================== -->
+
+                                <div class="message-row bot-row">
+
+
+                                    <div class="message-avatar bot-avatar">
+                                        🤖
+                                    </div>
+
+
+                                    <div class="message bot-message">
+
+
+                                        <div class="message-header">
+
+                                            <span class="message-name">
+                                                AI Chatbot
+                                            </span>
+
+                                            <span class="ai-badge">
+                                                AI
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="message-text">
+
+                                            {{ message.content }}
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            {% endif %}
+
+
+                        {% endfor %}
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- ================================================= -->
+                    <!-- WELCOME SCREEN -->
+                    <!-- ================================================= -->
+
+
+                    <div class="welcome-section">
+
+
+                        <div class="welcome-logo">
+                            🤖
+                        </div>
+
+
+                        <h1>
+                            How can I help you today?
+                        </h1>
+
+
+                        <p>
+                            I'm your AI learning assistant.
+                            Ask me about courses, duration, pricing,
+                            or anything you need help with.
+                        </p>
+
+
+                        <!-- SUGGESTIONS -->
+
+                        <div class="suggestions">
+
+
+                            <button
+                                type="button"
+                                class="suggestion-card"
+                                onclick="sendSuggestion('Which courses are available?')"
+                            >
+
+                                <div class="suggestion-icon">
+                                    📚
+                                </div>
+
+                                <div class="suggestion-content">
+
+                                    <strong>
+                                        Course Information
+                                    </strong>
+
+                                    <span>
+                                        Explore available courses
+                                    </span>
+
+                                </div>
+
+                                <span class="suggestion-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+
+
+                            <button
+                                type="button"
+                                class="suggestion-card"
+                                onclick="sendSuggestion('How long is the course?')"
+                            >
+
+                                <div class="suggestion-icon">
+                                    ⏱️
+                                </div>
+
+                                <div class="suggestion-content">
+
+                                    <strong>
+                                        Course Duration
+                                    </strong>
+
+                                    <span>
+                                        Learn about course duration
+                                    </span>
+
+                                </div>
+
+                                <span class="suggestion-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+
+
+                            <button
+                                type="button"
+                                class="suggestion-card"
+                                onclick="sendSuggestion('What is the price?')"
+                            >
+
+                                <div class="suggestion-icon">
+                                    💰
+                                </div>
+
+                                <div class="suggestion-content">
+
+                                    <strong>
+                                        Course Pricing
+                                    </strong>
+
+                                    <span>
+                                        Check course pricing details
+                                    </span>
+
+                                </div>
+
+                                <span class="suggestion-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+
+
+                            <button
+                                type="button"
+                                class="suggestion-card"
+                                onclick="sendSuggestion('I need some help')"
+                            >
+
+                                <div class="suggestion-icon">
+                                    💡
+                                </div>
+
+                                <div class="suggestion-content">
+
+                                    <strong>
+                                        Get Help
+                                    </strong>
+
+                                    <span>
+                                        Ask the AI assistant
+                                    </span>
+
+                                </div>
+
+                                <span class="suggestion-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- INPUT AREA -->
+            <!-- ================================================= -->
+
+            <div class="input-area">
+
+
+                <form
+                    class="chat-form"
+                    id="chat-form"
+                >
+
+
+                    <input
+                        type="text"
+                        id="message"
+                        name="message"
+                        placeholder="Message AI Chatbot..."
+                        autocomplete="off"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        id="send-button"
+                        aria-label="Send message"
+                    >
+
+                        <span class="send-icon">
+                            ➤
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+                <div class="input-footer">
+
+                    <span>
+                        AI Chatbot can make mistakes.
+                    </span>
+
+                    <span>
+                        •
+                    </span>
+
+                    <span>
+                        Check important information.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script
+        src="{{ url_for('static', filename='js/chat.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
+```

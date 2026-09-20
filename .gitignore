@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+Task-02-AI-Chatbot/venv/
+
+# User/chat data
+Task-02-AI-Chatbot/chat_histories/
+Task-02-AI-Chatbot/users.json
+Task-02-AI-Chatbot/chat_history.json
+
+# Environment/secrets
+.env
+*.env
+
+# VS Code
+.vscode/
