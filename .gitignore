@@ -16,3 +16,13 @@ Task-02-AI-Chatbot/chat_history.json
 
 # VS Code
 .vscode/
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+/student.zip
+/.student.zip_old
+/student/
+/student_project/

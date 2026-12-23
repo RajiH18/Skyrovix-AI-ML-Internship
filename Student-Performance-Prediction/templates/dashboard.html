@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Intelligence System</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #080e1c;
+            color: #e2e8f0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 4%;
+            background: #111827;
+            border-bottom: 1px solid #263247;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin: 0;
+            color: #38bdf8;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .badge {
+            background: #164e63;
+            color: #67e8f9;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 24px;
+            padding: 25px 4%;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .card {
+            background: linear-gradient(
+                145deg, #162033, #101827
+            );
+            border: 1px solid #26354c;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px #00000022;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            background: #0b1220;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(
+                90deg, #2563eb, #0891b2
+            );
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 18px 10px;
+        }
+
+        .metric span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .metric h2 {
+            color: #38bdf8;
+            font-size: 28px;
+            margin: 12px 0 0;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .gauge {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: conic-gradient(
+                #22d3ee 0%,
+                #26354c 0%
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-inner {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #111827;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #percentage {
+            font-size: 32px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #26354c;
+            font-size: 14px;
+        }
+
+        .result-row strong {
+            color: #67e8f9;
+            text-align: right;
+        }
+
+        .recommendation {
+            background: #0b2130;
+            border-left: 3px solid #22d3ee;
+            padding: 13px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .chart-area {
+            height: 280px;
+            position: relative;
+        }
+
+        .error {
+            color: #f87171;
+            font-size: 14px;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .baseline {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .card, header, .gauge-inner {
+                background: white;
+                color: black;
+                box-shadow: none;
+            }
+
+            button {
+                display: none;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Student Intelligence System</h1>
+        <p class="subtitle">
+            AI-Powered Student Performance Prediction
+        </p>
+    </div>
+
+    <span class="badge">
+        SKYROVIX | AI & ML INTERNSHIP
+    </span>
+
+    <button onclick="window.print()">
+        Print / Save PDF
+    </button>
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside>
+
+        <div class="card">
+            <h2>Student Feature Inputs</h2>
+
+            <p class="small">
+                Enter student information to predict
+                the final academic grade.
+            </p>
+
+            <form id="predictionForm">
+
+                <label for="studytime">
+                    Weekly Study Time
+                </label>
+
+                <select id="studytime">
+                    <option value="1">Less than 2 hours</option>
+                    <option value="2">2 to 5 hours</option>
+                    <option value="3" selected>5 to 10 hours</option>
+                    <option value="4">More than 10 hours</option>
+                </select>
+
+                <label for="failures">
+                    Previous Failures
+                </label>
+
+                <input type="number" id="failures"
+                    min="0" max="3" step="1"
+                    value="0" required>
+
+                <label for="absences">
+                    School Absences
+                </label>
+
+                <input type="number" id="absences"
+                    min="0" step="1"
+                    value="4" required>
+
+                <label for="health">
+                    Health Rating
+                </label>
+
+                <select id="health">
+                    <option value="1">1 - Very Poor</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="3">3 - Average</option>
+                    <option value="4" selected>4 - Good</option>
+                    <option value="5">5 - Very Good</option>
+                </select>
+
+                <label for="G1">
+                    First Period Grade (0-20)
+                </label>
+
+                <input type="number" id="G1"
+                    min="0" max="20" step="1"
+                    value="14" required>
+
+                <label for="G2">
+                    Second Period Grade (0-20)
+                </label>
+
+                <input type="number" id="G2"
+                    min="0" max="20" step="1"
+                    value="16" required>
+
+                <button type="submit"
+                    class="predict-btn" id="predictButton">
+                    Predict & Analyze
+                </button>
+
+                <p id="error" class="error"></p>
+
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Model Information</h2>
+
+            <div class="result-row">
+                Algorithm
+                <strong>Random Forest</strong>
+            </div>
+
+            <div class="result-row">
+                Dataset
+                <strong>UCI Student Performance</strong>
+            </div>
+
+            <div class="result-row">
+                Total Records
+                <strong id="datasetSize">--</strong>
+            </div>
+
+            <div class="result-row">
+                Training Samples
+                <strong id="trainSize">--</strong>
+            </div>
+
+            <div class="result-row">
+                Testing Samples
+                <strong id="testSize">--</strong>
+            </div>
+
+            <div class="result-row">
+                Decision Trees
+                <strong>200</strong>
+            </div>
+
+            <p class="small">
+                Predicts final Portuguese-language
+                course grades after the second assessment.
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main>
+
+        <h2>Model Performance Overview</h2>
+
+        <div class="metrics">
+
+            <div class="card metric">
+                <span>R² Score</span>
+                <h2 id="r2">--</h2>
+            </div>
+
+            <div class="card metric">
+                <span>MAE</span>
+                <h2 id="mae">--</h2>
+            </div>
+
+            <div class="card metric">
+                <span>RMSE</span>
+                <h2 id="rmse">--</h2>
+            </div>
+
+            <div class="card metric">
+                <span>Cross Validation R²</span>
+                <h2 id="cv">--</h2>
+            </div>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="card center">
+
+                <h2>Predicted Performance</h2>
+
+                <div class="gauge" id="gauge">
+
+                    <div class="gauge-inner">
+                        <span id="percentage">--</span>
+                        <span class="small">Predicted Score</span>
+                    </div>
+
+                </div>
+
+                <h2 id="finalGrade">-- / 20</h2>
+
+                <p id="performance">
+                    Waiting for prediction
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Academic Analysis</h2>
+
+                <div class="result-row">
+                    Estimated Grade
+                    <strong id="letterGrade">--</strong>
+                </div>
+
+                <div class="result-row">
+                    Risk Category
+                    <strong id="risk">--</strong>
+                </div>
+
+                <div class="result-row">
+                    Change from G2
+                    <strong id="gradeChange">--</strong>
+                </div>
+
+                <div class="result-row">
+                    Prediction Model
+                    <strong>Random Forest</strong>
+                </div>
+
+                <p class="small">
+                    Risk categories are illustrative
+                    grade-based rules, not failure
+                    probabilities or official grades.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- WHAT IF SIMULATOR -->
+
+        <div class="card">
+
+            <h2>What-If Study Time Simulator</h2>
+
+            <p class="small">
+                Compare predicted grades across different
+                weekly study-time categories while keeping
+                the other inputs unchanged.
+            </p>
+
+            <button id="simulateButton"
+                onclick="simulateStudyTime()">
+                Run Simulation
+            </button>
+
+            <p id="simulationError" class="error"></p>
+
+            <div class="chart-area">
+                <canvas id="simulationChart"></canvas>
+            </div>
+
+            <p class="small">
+                These are model-based scenarios,
+                not evidence that increasing study time
+                causes a particular grade improvement.
+            </p>
+
+        </div>
+
+        <!-- FEATURE IMPORTANCE -->
+
+        <div class="card">
+
+            <h2>Feature Importance Analysis</h2>
+
+            <div class="chart-area">
+                <canvas id="importanceChart"></canvas>
+            </div>
+
+            <p id="chartError" class="error"></p>
+
+            <p class="small">
+                Feature importance reflects the model's
+                use of features, not causal influence.
+            </p>
+
+        </div>
+
+        <!-- RECOMMENDATIONS -->
+
+        <div class="card">
+
+            <h2>Academic Recommendations</h2>
+
+            <div id="recommendations">
+                <p>Run a prediction to receive guidance.</p>
+            </div>
+
+        </div>
+
+        <!-- MODEL LIMITATIONS -->
+
+        <div class="card">
+
+            <h2>Model Evaluation & Limitations</h2>
+
+            <p id="baseline" class="baseline">
+                Loading baseline comparison...
+            </p>
+
+            <p class="small">
+                R² is not classification accuracy.
+                MAE and RMSE are measured in grade points
+                on a scale of 0 to 20.
+                This is an educational prototype and
+                should not be used for high-stakes
+                decisions about students.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<footer>
+    Student Performance Prediction |
+    Skyrovix AI & ML Internship
+</footer>
+
+<script>
+
+    let simulationChart = null;
+
+    function getInputs() {
+
+        return {
+            studytime: Number(
+                document.getElementById("studytime").value
+            ),
+            failures: Number(
+                document.getElementById("failures").value
+            ),
+            absences: Number(
+                document.getElementById("absences").value
+            ),
+            health: Number(
+                document.getElementById("health").value
+            ),
+            G1: Number(
+                document.getElementById("G1").value
+            ),
+            G2: Number(
+                document.getElementById("G2").value
+            )
+        };
+    }
+
+    async function requestPrediction(inputs) {
+
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(inputs)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Prediction failed."
+            );
+        }
+
+        return data;
+    }
+
+    // LOAD REAL MODEL METRICS
+
+    async function loadMetrics() {
+
+        try {
+
+            const response = await fetch("/metrics");
+
+            if (!response.ok) {
+                throw new Error("Metrics unavailable.");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("r2").textContent =
+                data.r2.toFixed(4);
+
+            document.getElementById("mae").textContent =
+                data.mae.toFixed(4);
+
+            document.getElementById("rmse").textContent =
+                data.rmse.toFixed(4);
+
+            document.getElementById("cv").textContent =
+                data.cv_mean_r2.toFixed(4);
+
+            document.getElementById("datasetSize")
+                .textContent = data.dataset_size;
+
+            document.getElementById("trainSize")
+                .textContent = data.training_samples;
+
+            document.getElementById("testSize")
+                .textContent = data.testing_samples;
+
+            document.getElementById("baseline")
+                .textContent =
+                "Random Forest R²: " +
+                data.r2.toFixed(4) +
+                " | G2 baseline R²: " +
+                data.baseline_r2.toFixed(4) +
+                " | Random Forest MAE: " +
+                data.mae.toFixed(4) +
+                " | Baseline MAE: " +
+                data.baseline_mae.toFixed(4) +
+                ". The baseline performed slightly better.";
+
+        } catch (error) {
+
+            document.getElementById("baseline")
+                .textContent = error.message;
+        }
+    }
+
+    // STUDENT PREDICTION
+
+    document.getElementById("predictionForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const button =
+            document.getElementById("predictButton");
+
+        const errorBox =
+            document.getElementById("error");
+
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+        errorBox.textContent = "";
+
+        try {
+
+            const data = await requestPrediction(
+                getInputs()
+            );
+
+            document.getElementById("percentage")
+                .textContent =
+                data.predicted_percentage.toFixed(1) + "%";
+
+            document.getElementById("finalGrade")
+                .textContent =
+                data.predicted_grade.toFixed(2) + " / 20";
+
+            document.getElementById("letterGrade")
+                .textContent = data.grade;
+
+            document.getElementById("risk")
+                .textContent = data.risk;
+
+            document.getElementById("performance")
+                .textContent = data.performance;
+
+            document.getElementById("gradeChange")
+                .textContent =
+                (data.grade_change > 0 ? "+" : "") +
+                data.grade_change.toFixed(2);
+
+            let color = "#22d3ee";
+
+            if (data.risk === "High Risk") {
+                color = "#ef4444";
+            } else if (data.risk === "Moderate Risk") {
+                color = "#f59e0b";
+            } else {
+                color = "#22c55e";
+            }
+
+            document.getElementById("risk")
+                .style.color = color;
+
+            document.getElementById("gauge")
+                .style.background =
+                `conic-gradient(
+                    ${color} ${data.predicted_percentage}%,
+                    #26354c ${data.predicted_percentage}%
+                )`;
+
+            const recommendationBox =
+                document.getElementById("recommendations");
+
+            recommendationBox.replaceChildren();
+
+            data.recommendations.forEach(item => {
+
+                const element =
+                    document.createElement("div");
+
+                element.className = "recommendation";
+                element.textContent = item;
+
+                recommendationBox.appendChild(element);
+            });
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Predict & Analyze";
+        }
+    });
+
+    // FEATURE IMPORTANCE CHART
+
+    async function loadFeatureImportance() {
+
+        try {
+
+            const response = await fetch(
+                "/feature-importance"
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Feature importance unavailable."
+                );
+            }
+
+            const data = await response.json();
+
+            data.sort(
+                (a, b) => b.importance - a.importance
+            );
+
+            new Chart(
+                document.getElementById("importanceChart"),
+                {
+                    type: "bar",
+
+                    data: {
+                        labels: data.map(
+                            item => item.feature
+                        ),
+
+                        datasets: [{
+                            label: "Importance (%)",
+                            data: data.map(
+                                item => item.importance
+                            ),
+                            backgroundColor: "#0891b2",
+                            borderRadius: 6
+                        }]
+                    },
+
+                    options: {
+                        indexAxis: "y",
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "#26354c"
+                                }
+                            },
+
+                            y: {
+                                ticks: {
+                                    color: "#e2e8f0"
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                }
+            );
+
+        } catch (error) {
+
+            document.getElementById("chartError")
+                .textContent = error.message;
+        }
+    }
+
+    // WHAT-IF SIMULATION
+
+    async function simulateStudyTime() {
+
+        const form =
+            document.getElementById("predictionForm");
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const button =
+            document.getElementById("simulateButton");
+
+        const errorBox =
+            document.getElementById("simulationError");
+
+        button.disabled = true;
+        button.textContent = "Simulating...";
+        errorBox.textContent = "";
+
+        try {
+
+            const inputs = getInputs();
+
+            const results = await Promise.all(
+                [1, 2, 3, 4].map(studytime =>
+                    requestPrediction({
+                        ...inputs,
+                        studytime: studytime
+                    })
+                )
+            );
+
+            const scores = results.map(
+                result => result.predicted_grade
+            );
+
+            if (simulationChart) {
+                simulationChart.destroy();
+            }
+
+            simulationChart = new Chart(
+                document.getElementById("simulationChart"),
+                {
+                    type: "line",
+
+                    data: {
+                        labels: [
+                            "< 2 hours",
+                            "2-5 hours",
+                            "5-10 hours",
+                            "> 10 hours"
+                        ],
+
+                        datasets: [{
+                            label: "Predicted Grade",
+                            data: scores,
+                            borderColor: "#22d3ee",
+                            backgroundColor: "#22d3ee22",
+                            pointRadius: 5,
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: "#e2e8f0"
+                                }
+                            }
+                        },
+
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: 20,
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    color: "#26354c"
+                                }
+                            },
+
+                            x: {
+                                ticks: {
+                                    color: "#94a3b8"
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                }
+            );
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Run Simulation";
+        }
+    }
+
+    // INITIALIZE DASHBOARD
+
+    loadMetrics();
+    loadFeatureImportance();
+
+</script>
+
+</body>
+</html>

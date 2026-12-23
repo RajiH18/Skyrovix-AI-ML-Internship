@@ -1,0 +1,14 @@
+{
+    "model": "RandomForestRegressor",
+    "dataset_size": 649,
+    "training_samples": 519,
+    "testing_samples": 130,
+    "mae": 0.7367209100002416,
+    "mse": 1.4434977675241818,
+    "rmse": 1.2014565191983362,
+    "r2": 0.851974998961441,
+    "cv_mean_r2": 0.8475375940018257,
+    "cv_std_r2": 0.06570220100460582,
+    "baseline_mae": 0.676923076923077,
+    "baseline_r2": 0.8595907866313924
+}
