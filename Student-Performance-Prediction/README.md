@@ -1,3 +1,8 @@
+## 🚀 Live Demo
+
+[Launch Student Performance Prediction](https://skyrovix-ai-ml-internship.onrender.com)
+
+The application is deployed on Render and accessible online.
 
 # Student Performance Prediction
 
